@@ -2,14 +2,19 @@
 
 The shared [desktop role](../../../roles/desktop.nix) imports
 [glance.nix](glance.nix), enabling a native NixOS service on every desktop client.
-After rebuilding the client, open <http://127.0.0.1:8086>.
+After rebuilding the client, open <http://127.0.0.1:8087>.
 Glance listens only on loopback and does not open a firewall port.
+Port 8086 is reserved for InfluxDB, used by Scrutiny on the NAS hosts.
 Homepage and the separate browser startpage remain unchanged.
 
 - [settings.nix](settings.nix) defines the layout and search widget.
 - [bookmarks.nix](bookmarks.nix) defines the bookmarks. Internal services use
   registry IPs and backend HTTP ports rather than public Traefik domains.
   Proxmox management links use HTTPS; public websites keep their domains.
+  Acquire includes Sonarr, Radarr, Prowlarr, Bazarr, NZBGet, and slskd alongside
+  the existing request/download tools. Personal includes Baikal; Monitoring
+  includes Prometheus and both NAS Scrutiny dashboards. Disabled services and
+  API-only or CLI tools are omitted.
 - [theme.nix](theme.nix) generates the stylesheet from each client's complete
   Stylix palette and disables the theme picker.
 - [widgets/gatus-monitor.nix](widgets/gatus-monitor.nix) configures the Gatus
@@ -23,7 +28,7 @@ All configuration is declared in Nix; NixOS generates Glance's runtime YAML.
 There is no handwritten YAML or Compose deployment to maintain.
 Apply changes with your usual NixOS rebuild. Inspect service errors with
 `journalctl -u glance` and check its state with `systemctl status glance`.
-Stop the old development container before switching if it still owns port 8086.
+Stop any old development container still using port 8086 so InfluxDB can bind it.
 
 ## Gatus monitor
 

@@ -74,11 +74,9 @@ let
 
     pnpmDeps = pkgs.fetchPnpmDeps {
       inherit (finalAttrs) pname version src;
-      # Pin the pnpm fetcher output format (required by newer nixpkgs).
-      # fetcherVersion 2 is deprecated for removal in 26.11 -- migrate to 3
-      # (and regenerate this hash) when bumping past 26.05.
-      fetcherVersion = 2;
-      hash = "sha256-N+4BOSW8uRG/7iH38By/sQtviM07yxyhr6fxdojZNv0=";
+      # Archive the pnpm store with a reproducible SQL dump of its index.
+      fetcherVersion = 4;
+      hash = "sha256-ELiAaMnuJRghHi8qjUZ5Hu8Y/Rdjq0A52o48QaIO1/M=";
     };
 
     nativeBuildInputs = [

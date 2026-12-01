@@ -56,6 +56,7 @@ in
           (serviceLink "dawarich" "Dawarich" "sh:dawarich")
           (serviceLink "home-assistant" "Home Assistant" "sh:home-assistant")
           (serviceLink "tududi" "Tududi" "sh:tududi")
+          (serviceLink "baikal" "Baikal" "sh:baikal")
         ];
       }
       {
@@ -69,9 +70,15 @@ in
         title = "Acquire";
         links = [
           (serviceLink "seerr" "Seerr" "sh:seerr")
+          (serviceLink "sonarr" "Sonarr" "sh:sonarr")
+          (serviceLink "radarr" "Radarr" "sh:radarr")
+          (serviceLink "prowlarr" "Prowlarr" "sh:prowlarr")
+          (serviceLink "bazarr" "Bazarr" "sh:bazarr")
+          (serviceLink "nzbget" "NZBGet" "sh:nzbget")
           (serviceLink "youtarr" "Youtarr" "sh:youtarr.png")
           (serviceLink "shelfmark" "Shelfmark" "sh:shelfmark")
           (serviceLink "soulsync-webui" "SoulSync" "sh:soulsync.png")
+          (serviceLink "slskd" "slskd" "sh:slskd")
           (serviceLink "dispatcharr" "Dispatcharr" "sh:dispatcharr")
         ];
       }
@@ -116,9 +123,11 @@ in
         links = [
           (serviceLink "gatus" "Gatus" "sh:gatus")
           (serviceLink "grafana" "Grafana" "sh:grafana")
+          (serviceLink "prometheus" "Prometheus" "sh:prometheus")
           (grafanaLink "NAS Dashboard" "/d/agzdgq4/mnemosyne-zfs-pool-staging")
           (grafanaLink "Backup NAS Dashboard" "/d/agdzndc/soteria-tank-zfs-pool-staging")
           (serviceLink "scrutiny" "Scrutiny" "sh:scrutiny")
+          (serviceLink "scrutiny-soteria" "Backup NAS Scrutiny" "sh:scrutiny")
         ];
       }
       {

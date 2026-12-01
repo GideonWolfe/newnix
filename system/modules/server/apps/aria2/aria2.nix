@@ -121,8 +121,8 @@ in
 
     # Own the download dir as gideon:users (setgid) so downloads land with the
     # right owner and copyparty/other PGID=100 tooling can manage them too.
-    # Priority 99 sorts after the upstream module's rule so this wins.
-    systemd.tmpfiles.settings."99-aria2".${cfg.dataDir}.d = {
+    # First rule wins: sort before upstream's 00-nixos.conf ownership rule.
+    systemd.tmpfiles.settings."00-aria2".${cfg.dataDir}.d = {
       user = "gideon";
       group = "users";
       mode = "2775";

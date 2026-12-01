@@ -50,6 +50,7 @@
     ../apps/tududi/tududi.nix
     ../apps/home-assistant/home-assistant.nix
     ../apps/mealie/mealie.nix
+    ../apps/proxmox/proxmox.nix
     ../apps/firefox/firefox.nix
     ../apps/darkreader/darkreader.nix
     ../apps/startpage/service.nix

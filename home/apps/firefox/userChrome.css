@@ -274,6 +274,114 @@ tooltip {
   background-color: var(--sfwindow) !important;
 }
 
+/* History/Bookmarks Library; XUL trees paint rows with native system colors. */
+#places {
+  --background-color-canvas: var(--base00) !important;
+  --background-color-box: var(--base00) !important;
+  --text-color: var(--base05) !important;
+  --border-color-default: var(--base03) !important;
+  --button-background-color: var(--base01) !important;
+  --button-background-color-hover: var(--base02) !important;
+  --button-background-color-active: var(--base03) !important;
+  --button-text-color: var(--base05) !important;
+  background-color: var(--base00) !important;
+  color: var(--base05) !important;
+  scrollbar-color: var(--base03) var(--base00);
+}
+
+#places :is(#placesToolbox, #placesToolbar, #placesView, #contentView,
+            #placesViewsBox, #detailsPane, tree, richlistbox) {
+  background-color: var(--base00) !important;
+  color: var(--base05) !important;
+}
+
+#places #placesList {
+  background-color: var(--base01) !important;
+}
+
+#places #placesToolbar {
+  border-bottom: 1px solid var(--base03) !important;
+}
+
+#places #detailsPane {
+  border-top: 1px solid var(--base03) !important;
+}
+
+#places #placesMenu > menu {
+  appearance: none !important;
+  color: var(--base05) !important;
+}
+
+#places #placesMenu > menu:is(:hover, [open]) {
+  background-color: var(--base02) !important;
+  color: var(--base0D) !important;
+}
+
+#places :is(input, moz-input-search, menulist) {
+  background-color: var(--base00) !important;
+  color: var(--base05) !important;
+}
+
+#places :is(treecol, .tree-columnpicker-button) {
+  background-color: var(--base01) !important;
+  color: var(--base0E) !important;
+  border-color: var(--base03) !important;
+  box-shadow: inset 0 -1px var(--base03) !important;
+}
+
+#places :is(treecol, .tree-columnpicker-button):hover {
+  background-color: var(--base02) !important;
+}
+
+#places splitter:not(.tree-splitter) {
+  appearance: none !important;
+  background-color: var(--base01) !important;
+  border-color: var(--base03) !important;
+}
+
+#places treechildren::-moz-tree-row(odd) {
+  background-color: transparent !important;
+}
+
+#places treechildren::-moz-tree-row(hover) {
+  background-color: var(--base02) !important;
+}
+
+#places treechildren::-moz-tree-row(selected) {
+  background-color: var(--base02) !important;
+}
+
+#places treechildren::-moz-tree-row(selected, focus) {
+  background-color: color-mix(in srgb, var(--base0D) 25%, var(--base00)) !important;
+}
+
+#places treechildren::-moz-tree-row(current, focus) {
+  outline: 1px solid var(--base0D) !important;
+  outline-offset: -1px !important;
+}
+
+#places treechildren::-moz-tree-cell-text {
+  color: var(--base05) !important;
+}
+
+#places treechildren::-moz-tree-cell-text(selected) {
+  color: var(--base06) !important;
+}
+
+#places treechildren::-moz-tree-image,
+#places treechildren::-moz-tree-twisty {
+  color: var(--base0D) !important;
+}
+
+#places treechildren::-moz-tree-cell-text(primary, dropOn) {
+  background-color: var(--base0D) !important;
+  color: var(--base00) !important;
+}
+
+#places treechildren::-moz-tree-drop-feedback {
+  background-color: var(--base0D) !important;
+}
+
 /* New Tab Button */
 #tabs-newtab-button, #vertical-tabs-newtab-button, #TabsToolbar #new-tab-button {
 	fill: var(--base0D) !important;

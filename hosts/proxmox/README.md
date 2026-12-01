@@ -41,7 +41,7 @@ yet, so it cannot be a failover target.
 | 100 | vm-ingress     | 2 GiB  | 0.75 GiB      | pve2    | pve3     |
 | 105 | home-assistant | 4 GiB  | 2 GiB         | pve2    | pve3     |
 | 103 | vm-test        | 4 GiB  | 2 GiB         | pve3    | pve2     |
-| 102 | vm-media       | 8 GiB  | 4 GiB         | pve1    | pve2     |
+| 102 | vm-media       | 12 GiB | 8 GiB         | pve1    | pve2     |
 | 106 | vm-ai          | 48 GiB | 0 (pinned)    | pvetower| none     |
 
 pve2 and pve3 are both 32 GiB. Worst-case single-node failure fits within a
@@ -57,6 +57,8 @@ node's RAM once the failed-over guests balloon down to their floors.
   instead of one guest being OOM-killed**. On repair/migrate-back they re-inflate.
 - Floors are set above each app's working set (e.g. app1's postgres/immich needs
   ≥10 GiB) so the degraded state is survivable, not thrashing.
+- `vm-media` uses an 8 GiB floor to protect its media services after guest OOM
+  kills with the previous 4 GiB floor. Apply the Terranix change to update the VM.
 
 `vm-app1` deliberately does **not** use `balloon = 0` any more. The original OOM
 came from the *host* being oversubscribed, not from ballooning; with 32 GiB and a

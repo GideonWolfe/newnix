@@ -97,8 +97,8 @@ with config.lib.stylix.colors.withHashtag;
                 };
             };
             homeAssistantMonitor = {
-                enable = true;
-                settings = {
+                enable = osConfig.sops.secrets ? "home-assistant/token";
+                settings = lib.mkIf config.programs.dank-material-shell.plugins.homeAssistantMonitor.enable {
                     hassUrl =
                         let service = osConfig.custom.world.services.home-assistant;
                         in "${service.protocol}://${service.ip}:${toString service.port}";
@@ -280,6 +280,11 @@ with config.lib.stylix.colors.withHashtag;
                 {
                     pattern = "chrome-${osConfig.custom.world.services.mealie.ip}__-";
                     replacement = "mealie";
+                    type = "contains";
+                }
+                {
+                    pattern = "chrome-${osConfig.custom.world.hosts.proxmox.nodes.pve1.ip}__-";
+                    replacement = "proxmox";
                     type = "contains";
                 }
                 {
@@ -805,7 +810,7 @@ with config.lib.stylix.colors.withHashtag;
                         }
                         {
                             id = "homeAssistantMonitor";
-                            enabled = true;
+                            enabled = config.programs.dank-material-shell.plugins.homeAssistantMonitor.enable;
                         }
                         {
                             id = "quickCapture";

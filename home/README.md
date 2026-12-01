@@ -114,6 +114,16 @@ the `extra` role, using Chromium app mode with the existing browser profile.
 Its LAN/VPN URL follows the protocol, IP, and port in
 `osConfig.custom.world.services.mealie`.
 
+### Proxmox
+
+[`apps/proxmox/proxmox.nix`](apps/proxmox/proxmox.nix) adds a Proxmox launcher
+through the `extra` role, using Chromium app mode with the existing browser
+profile. It opens the PVE web interface at `https://<pve1 IP>:8006/`, with the IP
+from `osConfig.custom.world.hosts.proxmox.nodes.pve1`. This targets a cluster
+node until Proxmox Datacenter Manager is available and requires LAN/VPN access.
+If the node uses a self-signed certificate, trust it in Chromium before use;
+the launcher does not bypass certificate checks.
+
 ### Web app icons and dock matching
 
 The Chromium web app modules install pinned icons from
