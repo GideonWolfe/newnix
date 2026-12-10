@@ -99,6 +99,17 @@ Tools overrides replace all built-in fixes, the module includes a pinned
 upstream baseline from Dark Reader 4.9.135. Update that baseline when updating
 the extension's site fixes.
 
+Dark Reader owns webpage colors in Dynamic mode; automatic dark-theme detection
+is disabled, and Firefox allows document colors rather than forcing its own.
+Firefox's UI stylesheet is limited to internal pages and its built-in PDF/JSON
+viewers, so generic input, sidebar, and dialog rules do not affect websites.
+PDFs use Firefox's own theming instead of Dark Reader.
+
+Reddit's RES selections use an inset blue (`base0D`) outline instead of a
+background fill. Comment backgrounds are left to Dark Reader; the Firefox
+overrides only adjust comment border and score colors. After rebuilding, return
+Dark Reader to Dynamic mode if you changed it while troubleshooting.
+
 Chromium still requires manual imports after rebuilding:
 
 - Import `~/.config/darkreader/config.json` through Dark Reader's settings.

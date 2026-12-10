@@ -71,10 +71,12 @@ let
     # };
     previewNewDesign = false;
     previewNewestDesign = false;
-    enableForPDF = true;
+    # Firefox's PDF viewer already has its own theme and userContent styling.
+    enableForPDF = false;
     enableForProtectedPages = false;
     enableContextMenus = false;
-    detectDarkTheme = true;
+    # Firefox requests light pages; keep dynamic recoloring active consistently.
+    detectDarkTheme = false;
   };
 in
 {

@@ -1,9 +1,13 @@
 { config, lib, inputs, pkgs, ... }:
 
 let
+  pkgs-unstable = import inputs.nixpkgs-unstable {
+    inherit (pkgs) system;
+  };
   adsb_deku = pkgs.python312Packages.callPackage ../../custom/adsb_deku.nix { };
   qttinysa = pkgs.callPackage ../../custom/qttinysa.nix { };
   sdrtop = pkgs.callPackage ../../custom/sdrtop.nix { };
+  termtastic = pkgs-unstable.callPackage ../../custom/termtastic.nix { };
 in {
   environment.systemPackages = [
     #########
@@ -41,6 +45,7 @@ in {
     pkgs.aldo # learn morse code
     pkgs.gpredict
     pkgs.contact # Meshtastic TUI
+    termtastic # Meshtastic TUI with TCP, BLE, and serial connections
     pkgs.nanovna-saver # GUI for NanoVNA devices
     pkgs.nanovna-qt # GUI for NanoVNA devices
     qttinysa # GUI for TinySA / TinySA Ultra spectrum analysers

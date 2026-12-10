@@ -257,12 +257,11 @@ in
           # The background of pages/text that don't declare one (such as skeleton HTML sites)
           "browser.display.background_color" = "${base00}";
           "browser.display.foreground_color" = "${base05}";
-          "browser.display.use_focus_colors" = true;
-          "browser.display.focus_background_color" = "${base01}";
-          "browser.display.focus_text_color" = "${base04}";
+          "browser.display.use_focus_colors" = false;
 
-          #TODO: test!! disables documents from setting their own colors
-          "browser.display.use_document_colors" = false;
+          # Let Dark Reader transform page colors instead of forcing a second palette.
+          "browser.display.use_document_colors" = true;
+          "browser.display.document_color_use" = 1;
           "browser.display.use_document_fonts" = 1;
 
           # Selects "light" theme so websites don't automatically use dark mode
@@ -350,7 +349,38 @@ in
         #};
 
         userChrome = builtins.readFile userChromeCss;
-        userContent = builtins.readFile userContentCss;
+        userContent = let
+          firefoxContent = builtins.readFile userContentCss;
+        in ''
+          @-moz-document url-prefix("about:"), url-prefix("chrome:"), url-prefix("resource:") {
+            ${firefoxContent}
+          }
+
+          /* PDF and JSON viewers keep the original document URL. */
+          @scope (:root:has(#viewer.pdfViewer, link[href="chrome://devtools-jsonview-styles/content/main.css"])) {
+            ${firefoxContent}
+          }
+
+          @-moz-document domain("reddit.com") {
+            .res-commentBoxes .comment {
+              border-color: ${base02} !important;
+            }
+            .res-voteEnhancements-highlightScores span.score {
+              color: ${base0E} !important;
+            }
+
+            /* Remove RES's selection fill without changing text or layout. */
+            .entry.res-selected,
+            .entry.res-selected .md-container,
+            .entry.res-selected .md {
+              background-color: transparent !important;
+            }
+            .entry.res-selected {
+              outline: 2px solid ${base0D} !important;
+              outline-offset: -2px !important;
+            }
+          }
+        '';
 
         extensions = {
           # Required when defining extension settings to avoid accidental overrides
