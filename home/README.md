@@ -105,10 +105,20 @@ Firefox's UI stylesheet is limited to internal pages and its built-in PDF/JSON
 viewers, so generic input, sidebar, and dialog rules do not affect websites.
 PDFs use Firefox's own theming instead of Dark Reader.
 
+Firefox's tracking-classifier exception is limited to
+`https://www.redditstatic.com/*.css`, allowing Dark Reader to fetch and recolor
+Old Reddit's stylesheets. General tracking protection remains enabled; this
+does not exempt Reddit pages or the CDN's JavaScript.
+
 Reddit's RES selections use an inset blue (`base0D`) outline instead of a
-background fill. Comment backgrounds are left to Dark Reader; the Firefox
-overrides only adjust comment border and score colors. After rebuilding, return
-Dark Reader to Dynamic mode if you changed it while troubleshooting.
+background fill. RES injects alternating white comment backgrounds as extension
+CSS, which Dark Reader cannot inspect or recolor. While Dark Reader's dark scheme
+is active, Firefox therefore pairs `base00` backgrounds with `base05` text for
+Old Reddit comments and post bodies. This also keeps body text readable if
+dynamic recoloring is delayed. These color overrides stop applying when Dark
+Reader removes its dark-scheme marker; comment borders and scores retain their
+theme colors. After rebuilding, return Dark Reader to Dynamic mode if you changed
+it while troubleshooting.
 
 Chromium still requires manual imports after rebuilding:
 
