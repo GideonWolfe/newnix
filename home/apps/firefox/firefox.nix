@@ -264,6 +264,9 @@ in
           "browser.display.document_color_use" = 1;
           "browser.display.use_document_fonts" = 1;
 
+          # Let Dark Reader fetch Reddit's CSS without exempting the whole CDN.
+          "urlclassifier.trackingSkipURLs" = "https://www.redditstatic.com/*.css";
+
           # Selects "light" theme so websites don't automatically use dark mode
           # this works better for DarkReader
           "layout.css.prefers-color-scheme.content-override" = 1;
@@ -362,6 +365,16 @@ in
           }
 
           @-moz-document domain("reddit.com") {
+            /* RES's extension-injected colors are invisible to Dark Reader. */
+            :root[data-darkreader-scheme="dark"] .commentarea,
+            :root[data-darkreader-scheme="dark"] .commentarea .comment,
+            :root[data-darkreader-scheme="dark"] .link .usertext-body .md {
+              background-color: ${base00} !important;
+              color: ${base05} !important;
+            }
+            :root[data-darkreader-scheme="dark"] .commentarea .md {
+              color: ${base05} !important;
+            }
             .res-commentBoxes .comment {
               border-color: ${base02} !important;
             }
