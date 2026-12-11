@@ -3,7 +3,7 @@
 {
   virtualisation.oci-containers.containers.radarr = {
     # https://hub.docker.com/r/linuxserver/radarr/tags
-    image = "linuxserver/radarr:6.0.4";
+    image = "linuxserver/radarr:6.4.4";
     ports = [ "${builtins.toString config.custom.world.services.radarr.port}:7878" ];
     autoStart = true;
     environment = {

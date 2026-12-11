@@ -2,7 +2,8 @@
 
 {
   virtualisation.oci-containers.containers.bazarr = {
-    image = "linuxserver/bazarr:latest";
+    # Review shell-based post-processing commands when upgrading to 1.6.2.
+    image = "linuxserver/bazarr:v1.6.2-ls376";
     ports = [ "${builtins.toString config.custom.world.services.bazarr.port}:6767" ];
     autoStart = true;
     environment = {

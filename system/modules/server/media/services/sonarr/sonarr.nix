@@ -7,7 +7,7 @@ in
 {
   virtualisation.oci-containers.containers.sonarr = {
     # https://hub.docker.com/r/linuxserver/sonarr/tags
-    image = "linuxserver/sonarr:4.0.16";
+    image = "linuxserver/sonarr:4.0.20";
     ports = [ "${builtins.toString config.custom.world.services.sonarr.port}:8989" ];
     autoStart = true;
     extraOptions = [ "--network=media" ];

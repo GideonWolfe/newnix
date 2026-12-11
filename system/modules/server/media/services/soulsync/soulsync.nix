@@ -2,7 +2,8 @@
 {
   virtualisation.oci-containers.containers.soulsync-webui = {
     # https://hub.docker.com/r/boulderbadgedad/soulsync/tags
-    image = "boulderbadgedad/soulsync:3.6.4";
+    # Stop SoulSync and back up /data/soulsync before upgrading; database migrations may prevent image-only rollback.
+    image = "boulderbadgedad/soulsync:3.7.2";
     extraOptions = [ "--network=media" ];
     ports = [
       "${builtins.toString config.custom.world.services.soulsync-webui.port}:8008"

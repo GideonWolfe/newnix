@@ -1,7 +1,8 @@
 { config, ... }:
 {
   virtualisation.oci-containers.containers.slskd = {
-    image = "slskd/slskd:0.24.4";
+    # Stay on 0.24: 0.25/0.26 require transfer and file-permission configuration migrations.
+    image = "slskd/slskd:0.24.5";
     user= "1000:100";
     extraOptions = [ "--network=media" ];
     ports = [

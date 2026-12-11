@@ -4,7 +4,7 @@ let
 in
 {
   virtualisation.oci-containers.containers.nzbget = {
-    image = "linuxserver/nzbget:latest";
+    image = "linuxserver/nzbget:v26.3-ls275";
     ports = [ "${builtins.toString config.custom.world.services.nzbget.port}:6789" ];
     autoStart = true;
     extraOptions = [ "--network=media" ];

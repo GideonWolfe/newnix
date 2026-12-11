@@ -6,7 +6,8 @@ in
 {
   virtualisation.oci-containers.containers.recyclarr = {
     # https://hub.docker.com/r/recyclarr/recyclarr/tags
-    image = "recyclarr/recyclarr:8.5.1";
+    # Stay on v8: v9 replaces the cron container with a server and changes CLI behavior.
+    image = "recyclarr/recyclarr:8.8.1";
     autoStart = true;
     extraOptions = [ "--network=media" ];
     user= "1000:100";

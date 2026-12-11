@@ -2,7 +2,9 @@
 
 {
   virtualisation.oci-containers.containers.jellyfin = {
-    image = "linuxserver/jellyfin:latest";
+    # v12: remove repository plugins before upgrading; run a full library scan afterward.
+    # Database migrations require restoring a backup to roll back.
+    image = "linuxserver/jellyfin:12.4ubu2604-ls63";
     ports = [ "${builtins.toString config.custom.world.services.jellyfin.port}:8096" ];
     autoStart = true;
     # Ensure it runs as a regular user

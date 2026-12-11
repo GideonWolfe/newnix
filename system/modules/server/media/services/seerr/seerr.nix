@@ -1,7 +1,8 @@
 {config, ... }:
 {
   virtualisation.oci-containers.containers.seerr = {
-    image = "ghcr.io/seerr-team/seerr:latest";
+    # v3.3 changes Discord webhook payloads; v3.5 changes library-management API endpoints.
+    image = "ghcr.io/seerr-team/seerr:v3.5.2";
     ports = [ "${builtins.toString config.custom.world.services.seerr.port}:5055" ];
     autoStart = true;
     user = "1000:100";

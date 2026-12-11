@@ -7,7 +7,8 @@ in
 {
   # Upstream AIO bundles PostgreSQL, Redis and Celery in the same container.
   virtualisation.oci-containers.containers.dispatcharr = {
-    image = "ghcr.io/dispatcharr/dispatcharr:latest";
+    # 0.34 changes HDHR output defaults and adds approval of plugin capabilities.
+    image = "ghcr.io/dispatcharr/dispatcharr:0.34.1";
     autoStart = true;
     ports = [ "${svc.ip}:${port}:${port}" ];
     volumes = [ "${dataDir}:/data" ];
