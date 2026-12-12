@@ -20,10 +20,9 @@
     agent = 1;
     scsihw = "virtio-scsi-single";
     os_type = "ubuntu";
-    # 12 GiB cap for jellyfin scans + nzbget par2/unrar bursts; the 8 GiB
-    # balloon floor protects the media working set during failover overcommit.
+    # Keep the full 12 GiB available during playback and background processing.
     memory = 12288;
-    balloon = 8192;
+    balloon = 0;
     skip_ipv6 = true;
 
     cpu = {
