@@ -12,12 +12,12 @@ let
   svc = config.custom.world.services.dawarich;
 
   # https://github.com/Freika/dawarich/releases
-  dawarichVersion = "1.11.0";
+  dawarichImage = "freikin/dawarich:1.11.0@sha256:4e3c55c4cd572373624e75c9e02075ff436c83a3ea952595ae0d4ffc4c7ae52b";
 
   # PostGIS is mandatory since 1.7.8 (visit detection uses DBSCAN).
   # ARM64: switch to "imresamu/postgis:17-3.5-alpine".
-  postgresImage = "postgis/postgis:17-3.5-alpine";
-  redisImage    = "redis:7.4-alpine";
+  postgresImage = "postgis/postgis:17-3.5-alpine@sha256:5a30b4cf0c787aae9e428c1fce1ef736fccc7fc294958ee99d3836fb51b1819b";
+  redisImage    = "redis:7.4-alpine@sha256:6ab0b6e7381779332f97b8ca76193e45b0756f38d4c0dcda72dbb3c32061ab99";
 
   dataDir   = "/data/dawarich";
   sharedDir = "${dataDir}/shared";  # cross-container scratch (db + redis)
@@ -78,7 +78,7 @@ in
 
   # Rails web UI + API.
   virtualisation.oci-containers.containers.dawarich-app = {
-    image     = "freikin/dawarich:${dawarichVersion}";
+    image     = dawarichImage;
     autoStart = true;
 
     ports = [ "${builtins.toString svc.port}:3000" ];
@@ -102,7 +102,7 @@ in
 
   # Sidekiq background worker (point parsing, exports, watcher_job, etc).
   virtualisation.oci-containers.containers.dawarich-sidekiq = {
-    image     = "freikin/dawarich:${dawarichVersion}";
+    image     = dawarichImage;
     autoStart = true;
 
     environment      = sharedEnv;

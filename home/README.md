@@ -135,6 +135,13 @@ the `extra` role, using Chromium app mode with the existing browser profile.
 Its LAN/VPN URL follows the protocol, IP, and port in
 `osConfig.custom.world.services.mealie`.
 
+### RomM
+
+[`apps/romm/romm.nix`](apps/romm/romm.nix) adds a RomM launcher through the
+`extra` role, using Chromium app mode with the existing browser profile.
+Its LAN/VPN URL follows the protocol, IP, and port in
+`osConfig.custom.world.services.romm`.
+
 ### Proxmox
 
 [`apps/proxmox/proxmox.nix`](apps/proxmox/proxmox.nix) adds a Proxmox launcher

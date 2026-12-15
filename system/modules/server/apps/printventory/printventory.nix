@@ -22,7 +22,7 @@ in
   };
 
   virtualisation.oci-containers.containers.printventory = {
-    image = "docker.io/printventory/printventory:3.0.1";
+    image = "docker.io/printventory/printventory:3.0.1@sha256:605fe0d20e126ff87f4ce2379b4d4cf80e5bdbee0a4556659bc731adff691000";
     autoStart = true;
     ports = [ "${svc.ip}:${builtins.toString svc.port}:5000" ];
 

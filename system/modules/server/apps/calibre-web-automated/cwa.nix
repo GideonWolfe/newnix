@@ -5,7 +5,7 @@
 # Nix translation of the upstream docker-compose template:
 #   https://github.com/crocodilestick/Calibre-Web-Automated#using-docker-compose-recommended
 #
-# Container image: crocodilestick/calibre-web-automated:latest
+# Container image is pinned below to the deployed version and digest.
 #
 # Bind mount layout (host -> container):
 #   /data/calibre-web-automated/config           -> /config
@@ -20,7 +20,7 @@ let
 in
 {
   virtualisation.oci-containers.containers.calibre-web-automated = {
-    image = "crocodilestick/calibre-web-automated:v4.0.6";
+    image = "crocodilestick/calibre-web-automated:v4.0.6@sha256:c31a738b6d5ec6982c050063dd3f063b6943eb1051fc81144789f840d9093a8d";
     autoStart = true;
 
     # Map the host port (from world.services) to the container's internal 8083.

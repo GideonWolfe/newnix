@@ -4,7 +4,7 @@ let
   gamesDir = "/nas/tank/media/games/emulation/games";
   # Where my bios files are stored on my NAS. 
   biosDir = "/nas/tank/media/games/emulation/bios/romm/bios";
-  # Where in the container RomM expects the game files to be stored. 
+  # RomM 5.5 defaults to roms/{platform}/{game} and bios/{platform}.
   rommRomLibrary = "/romm/library/roms";
   # Where in the container RomM expects the bios files to be stored. 
   rommBiosLibrary = "/romm/library/bios";
@@ -48,7 +48,7 @@ in
   systemd.services.docker-romm-db.requires = [ "docker-create-romm-network.service" ];
 
   virtualisation.oci-containers.containers.romm = {
-    image = "rommapp/romm:5.0.0";
+    image = "rommapp/romm:5.5.2@sha256:2a25d29b01e74189b6d64565a9a71ca4c5bd578a2acf45abdc13477599da7076";
     ports = [ "${builtins.toString config.custom.world.services.romm.port}:8080" ];
     autoStart = true;
     # https://docs.romm.app/latest/Getting-Started/Environment-Variables/
@@ -95,6 +95,7 @@ in
       "${biosDir}:${rommBiosLibrary}" # GameBoy
     ];
     extraOptions = [
+      # RomM 5.5+ uses s6-overlay as PID 1; do not add --init.
       "--network=romm-network"
     ];
     dependsOn = [ "romm-db" ];
@@ -102,7 +103,9 @@ in
   };
 
   virtualisation.oci-containers.containers.romm-db = {
-    image = "mariadb:latest";
+    image = "mariadb:12.2.2@sha256:350261292d0129fd4b24f537dcf05ecd3ebe34d39d5b592af551f38310e7a167";
+    # 5.1+ migrations create triggers as the non-root app user.
+    cmd = [ "--log-bin-trust-function-creators=1" ];
     autoStart = true;
     environment = {
       MARIADB_DATABASE = "romm";

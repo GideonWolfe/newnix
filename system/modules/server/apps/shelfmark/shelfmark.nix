@@ -3,7 +3,7 @@
 # Shelfmark - self-hosted book search & request UI
 #
 # Upstream:        https://github.com/calibrain/shelfmark
-# Container image: ghcr.io/calibrain/shelfmark:latest
+# Container image is pinned below to the deployed version and digest.
 # Default port:    8084 (http)
 #
 # Bind mount layout (host -> container):
@@ -26,7 +26,7 @@ let
 in
 {
   virtualisation.oci-containers.containers.shelfmark = {
-    image = "ghcr.io/calibrain/shelfmark:v1.3.0";
+    image = "ghcr.io/calibrain/shelfmark:v1.3.0@sha256:e891eda444b261da48a839db652034bce4e20ac09c167f14adf939dedf96b572";
     autoStart = true;
 
     # Map the host port (from world.services) to the container's internal 8084.

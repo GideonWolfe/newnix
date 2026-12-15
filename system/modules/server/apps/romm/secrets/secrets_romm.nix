@@ -14,7 +14,7 @@
         };
     };
 
-    # https://docs.romm.app/4.5.0/Getting-Started/Quick-Start-Guide/#build
+    # https://docs.romm.app/latest/Getting-Started/Environment-Variables/
     sops.templates."romm-env".content = ''
         DB_USER=${config.sops.placeholder."romm-db/db_user"}
         DB_PASSWD=${config.sops.placeholder."romm-db/db_pass"}

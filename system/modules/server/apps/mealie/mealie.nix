@@ -2,7 +2,7 @@
 
 {
   virtualisation.oci-containers.containers.mealie = {
-    image = "ghcr.io/mealie-recipes/mealie:latest";
+    image = "ghcr.io/mealie-recipes/mealie:v3.18.0@sha256:2db8344499efc5a7b2efcf079f140a2931cc325361f65a44e6a5bd1a0607b610";
     ports = [ "${builtins.toString config.custom.world.services.mealie.port}:9000" ];
     autoStart = true;
     environment = {

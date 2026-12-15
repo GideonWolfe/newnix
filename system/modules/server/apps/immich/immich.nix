@@ -155,7 +155,7 @@ in
   # immich-server - API + web UI                                               #
   ##############################################################################
   virtualisation.oci-containers.containers.immich-server = {
-    image = "ghcr.io/immich-app/immich-server:${immichVersion}";
+    image = "ghcr.io/immich-app/immich-server:${immichVersion}@sha256:b434cb9287eea1471c9974845914d4dd328c9c2d652e446ed4930f99944f0ceb";
     autoStart = true;
 
     # Map the host port (from world.services) to the container's internal 2283.
