@@ -11,3 +11,9 @@ live weather, aircraft, and earthquake layers require network access.
 The radio list includes Termtastic (`termtastic`), a Meshtastic terminal client
 with TCP, Bluetooth LE, and serial connections. Its custom derivation uses
 `nixpkgs-unstable` because upstream requires Rust 1.95 or newer.
+The radio list also includes [FPV-PitScope](https://github.com/Pwn3dP4nd4/FPV-PitScope)
+(`FPV-PitScope`), an analog FPV receiver and channel analyzer built from source
+with USB radio support and FFmpeg recording. Its udev rules are enabled by the
+radio module, granting the active local user access without running as root.
+After rebuilding, reconnect a supported RTL8812BU adapter, preferably using
+USB 3, and launch it from the application menu or with `FPV-PitScope`.
