@@ -17,6 +17,8 @@
     # Instruments and synthesizers
     drum-machine # GTK drum machine
     helm # Virtual synthesizer
+    drumgizmo # Virtual drum instrument
+    x42-avldrums # Virtual drum instrument
     
     # Guitar processing
     rakarrack # Multi-effects processor emulating pedalboard

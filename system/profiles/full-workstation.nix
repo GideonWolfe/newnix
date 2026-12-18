@@ -9,6 +9,7 @@
         ../roles/desktop.nix # everything needed to give base desktop experience
         ../roles/local-ai.nix # everything needed to give local AI experience
         ../roles/monitoring.nix # Monitor system logs and metrics through my server
+        ../roles/audio-production.nix # Recording tools and studio hardware support
 
         ############
         # Packages #
@@ -64,7 +65,6 @@
 
         # Music stuff
         ../../packages/music/music.nix
-        ../../packages/music/music-production.nix
 
         # Pentesting tools
         ../../packages/pentesting/pentesting.nix

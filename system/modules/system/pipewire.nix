@@ -1,4 +1,7 @@
 {
+	# Let PipeWire acquire realtime scheduling without running as root.
+	security.rtkit.enable = true;
+
 	# Enable Pipewire
 	services.pipewire.enable = true;
 	# Use Pipewire as primary server
